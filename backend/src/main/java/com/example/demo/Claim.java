@@ -6,6 +6,8 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.envers.Audited;
+import org.hibernate.envers.NotAudited;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
@@ -13,11 +15,11 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.Instant;
-import java.util.Date;
 import java.util.UUID;
 
 @Entity
-@Table
+@Table(name = "claim")
+@Audited
 @Setter
 @Getter
 @NoArgsConstructor
@@ -35,7 +37,7 @@ public class Claim {
             nullable = false,
             foreignKey = @ForeignKey(name = "fk_claim_claimant")
     )
-    private Claimant claimantId;
+    private Claimant claimant;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(
@@ -43,7 +45,7 @@ public class Claim {
             nullable = true,
             foreignKey = @ForeignKey(name = "fk_claim_adjuster")
     )
-    private Adjuster adjusterId;
+    private Adjuster adjuster;
 
     @Size(min = 8, max = 16, message = "Policy numbers must be between 8 and 16 characters.")
     @Column(name = "policy_number", nullable = false, length = 16)
@@ -56,6 +58,10 @@ public class Claim {
     @LastModifiedDate
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
+
+    // NOTE: Using enums and EnumType for DBs is not advised, since changing
+    // the values can destroy DB data. I know I'm not going to change them,
+    // so I'm using an enum. A better implementation would use a LUT.
 
     // Only declaring this in here because it is only used by the Claim entity.
     public enum ClaimType {
@@ -76,10 +82,11 @@ public class Claim {
     private BigDecimal amount;
 
     // Specify a setter implementation for BigDecimal to ensure strict scaling.
-    public void setAmount(BigDecimal new_amount) {
-        this.amount = amount != null ? amount.setScale(4, RoundingMode.HALF_EVEN) : null;
+    public void setAmount(BigDecimal newAmount) {
+        this.amount = newAmount != null ? newAmount.setScale(4, RoundingMode.HALF_EVEN) : null;
     }
 
+    @NotAudited
     @Column(columnDefinition = "TEXT")
     private String description;
 

@@ -5,11 +5,13 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.envers.Audited;
 
 import java.util.UUID;
 
 @Entity
-@Table(name="CLAIMANT")
+@Table(name="claimant")
+@Audited
 @Getter
 @Setter
 @NoArgsConstructor
