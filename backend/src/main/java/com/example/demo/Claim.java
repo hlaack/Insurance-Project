@@ -10,6 +10,8 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.Instant;
 import java.util.Date;
 import java.util.UUID;
@@ -55,6 +57,43 @@ public class Claim {
     @Column(name = "updated_at", nullable = false)
     private Instant updatedAt;
 
-    // TODO: Add type column that is restricted to types that Property & Casualty insurance handle.
+    // Only declaring this in here because it is only used by the Claim entity.
+    public enum ClaimType {
+        PERSONAL_AUTO,
+        HOMEOWNERS,
+        RENTERS,
+        COMMERCIAL_PROPERTY,
+        GENERAL_LIABILITY,
+        COMMERCIAL_AUTO,
+        WORKERS_COMPENSATION
+    }
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "type", nullable = false, length = 30)
+    private ClaimType type;
+
+    @Column(precision = 19, scale = 4, nullable = false)
+    private BigDecimal amount;
+
+    // Specify a setter implementation for BigDecimal to ensure strict scaling.
+    public void setAmount(BigDecimal new_amount) {
+        this.amount = amount != null ? amount.setScale(4, RoundingMode.HALF_EVEN) : null;
+    }
+
+    @Column(columnDefinition = "TEXT")
+    private String description;
+
+    // For the same reason as above, declaring this enum here.
+    public enum ClaimStatus {
+        SUBMITTED,
+        IN_REVIEW,
+        APPROVED,
+        DENIED,
+        PAID
+    }
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false, length = 10)
+    private ClaimStatus status;
 
 }
