@@ -1,4 +1,4 @@
-package com.example.demo;
+package com.example.demo.entities;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Size;
