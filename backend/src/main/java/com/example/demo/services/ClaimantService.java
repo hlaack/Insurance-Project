@@ -4,6 +4,7 @@ import com.example.demo.dtos.ClaimantCreateRequestDto;
 import com.example.demo.dtos.ClaimantResponseDto;
 import com.example.demo.dtos.ClaimantUpdateRequestDto;
 import com.example.demo.entities.Claimant;
+import com.example.demo.exception.BlankOrNullParameterException;
 import com.example.demo.repositories.ClaimantRepository;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.data.domain.Page;
@@ -46,8 +47,8 @@ public class ClaimantService {
     public ClaimantResponseDto updateClaimant(UUID id, ClaimantUpdateRequestDto request) {
         if ((request.firstName() != null && request.firstName().isBlank())
                 || (request.lastName() != null && request.lastName().isBlank())) {
-            throw new IllegalArgumentException("Update request has a blank name");
-            // TODO: Replace this with a custom exception, and then handle the custom exception in @RestControllerAdvice
+            // throw new IllegalArgumentException("Update request has a blank name");
+            throw new BlankOrNullParameterException("Update request has a blank name");
         }
 
         Claimant claimant = claimantRepository.findById(id)
@@ -64,7 +65,16 @@ public class ClaimantService {
         return toDto(claimant);
     }
 
-    // TODO: Implement the other two repository methods here.
+    public Page<ClaimantResponseDto> searchClaimantsByName(String name, Pageable pageable) {
+        if (name == null || name.isBlank()) {
+            return claimantRepository.findAll(pageable).map(this::toDto);
+        }
+
+        String trimmed_name = name.trim();
+
+        return claimantRepository.findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCase(
+                trimmed_name, trimmed_name, pageable).map(this::toDto);
+    }
 
     private ClaimantResponseDto toDto(Claimant claimant) {
         return new ClaimantResponseDto(
