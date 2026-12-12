@@ -1,8 +1,8 @@
 package com.example.demo.services;
 
-import com.example.demo.dtos.ClaimantCreateRequestDto;
-import com.example.demo.dtos.ClaimantResponseDto;
-import com.example.demo.dtos.ClaimantUpdateRequestDto;
+import com.example.demo.dtos.claimant_dtos.ClaimantCreateRequestDto;
+import com.example.demo.dtos.claimant_dtos.ClaimantResponseDto;
+import com.example.demo.dtos.claimant_dtos.ClaimantUpdateRequestDto;
 import com.example.demo.entities.Claimant;
 import com.example.demo.exception.BlankOrNullParameterException;
 import com.example.demo.repositories.ClaimantRepository;

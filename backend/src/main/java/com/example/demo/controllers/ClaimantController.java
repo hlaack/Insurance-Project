@@ -1,8 +1,8 @@
 package com.example.demo.controllers;
 
-import com.example.demo.dtos.ClaimantCreateRequestDto;
-import com.example.demo.dtos.ClaimantResponseDto;
-import com.example.demo.dtos.ClaimantUpdateRequestDto;
+import com.example.demo.dtos.claimant_dtos.ClaimantCreateRequestDto;
+import com.example.demo.dtos.claimant_dtos.ClaimantResponseDto;
+import com.example.demo.dtos.claimant_dtos.ClaimantUpdateRequestDto;
 import com.example.demo.services.ClaimantService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
