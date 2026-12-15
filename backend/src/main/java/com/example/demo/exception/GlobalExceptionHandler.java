@@ -102,4 +102,46 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return problem;
     }
 
+    @ExceptionHandler(InvalidStatusTransitionException.class)
+    public ProblemDetail handleInvalidStatusTransition(InvalidStatusTransitionException exception) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT,
+                exception.getMessage()
+        );
+        problem.setProperty("originalStatus", exception.getOriginalStatus());
+        problem.setProperty("transitionToStatus", exception.getTransitionToStatus());
+        problem.setProperty("timestamp", Instant.now());
+        problem.setTitle("Invalid Status Transition Error");
+
+        return problem;
+    }
+
+    @ExceptionHandler(ClaimNotReadyException.class)
+    public ProblemDetail handleClaimNotReady(ClaimNotReadyException exception) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT,
+                exception.getMessage()
+        );
+        problem.setProperty("issues", exception.getIssues());
+        problem.setProperty("transitionToStatus", exception.getTransitionToStatus());
+        problem.setProperty("timestamp", Instant.now());
+        problem.setTitle("Claim Not Ready To Transition");
+
+        return problem;
+    }
+
+    @ExceptionHandler(ClaimLockedException.class)
+    public ProblemDetail handleClaimLocked(ClaimLockedException exception) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT,
+                exception.getMessage()
+        );
+        problem.setProperty("attemptedChanges", exception.getAttemptedChanges());
+        problem.setProperty("currentStatus", exception.getCurrentStatus());
+        problem.setProperty("timestamp", Instant.now());
+        problem.setTitle("Claim Locked");
+
+        return problem;
+    }
+
 }

@@ -59,3 +59,15 @@ For the Claim entity, I began by writing the repository like I had for the other
 <br>
 
 Specifications are super abstracted, so understanding them on the surface has taken a long time. It has gotten easier as I write them. Grasping them in their context with the eventual service is a whole other beast, but I'll figure it out. Once I have the specifications settled in, I'll work to add @Query annotations where they do the best work (likely in counting and for reporting numbers and figures).
+
+#### 12/12/2026 - 12/15/2026
+
+Having begun working on the Claim Service, I've learned quite a bit more and am really getting familiar with the workflow of Spring. The annotations are awesome. I've only added a few @Query annotations (and my SQL knowledge is honestly the biggest barrier here). Most of my work has gone into writing more exceptions and being very deliberate in making sure they are both readable, but individual, in the sense that they only handle one thing each.
+
+<br>
+
+The most trouble I ran into while doing the majority of the work on the Claim Service (there's more to do) was maintaining consistency. As the number of custom exceptions I needed to handle grew, the mental load increased. So I found myself having to step back and organizing what I was working on and putting it under a temporary microscope. For example, updateClaim originally involved the updateStatus logic, but that was a hindrance due to the fact that changing a status was always going to be more than just an update, and also had all of its own business rules for what the transition flow could look like (you can see it in the canTransitionTo function declared within the Enum in the Claim Class.
+
+<br>
+
+But all of that work has made me enjoy writing exceptions quite a bit, so it wasn't too rough. The next steps after today are to add a crucial method for adding an adjuster to a claim (since they must be assigned after creation). After that, I can build out utilizing the Specifications I wrote previously, and then it is on to the Claim Controller, which will be a point of major progress for the system as a whole. The final Attachment class should be significantly simpler (and I'm going to limit its scope because I don't want to pay for attachment storage for a portfolio project).

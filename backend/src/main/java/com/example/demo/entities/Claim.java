@@ -96,7 +96,23 @@ public class Claim {
         IN_REVIEW,
         APPROVED,
         DENIED,
-        PAID
+        PAID;
+
+        public boolean canTransitionTo(ClaimStatus next) {
+            return switch (this) {
+                case SUBMITTED -> next == IN_REVIEW;
+                case IN_REVIEW -> next == APPROVED || next == DENIED;
+                case APPROVED -> next == PAID;
+                case DENIED, PAID -> false;
+            };
+        }
+
+        public boolean isEditable() {
+            return switch (this) {
+                case SUBMITTED, IN_REVIEW -> true;
+                case DENIED, APPROVED, PAID -> false;
+            };
+        }
     }
 
     @Enumerated(EnumType.STRING)
