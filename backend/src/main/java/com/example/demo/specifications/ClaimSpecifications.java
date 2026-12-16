@@ -89,8 +89,6 @@ public final class ClaimSpecifications {
                 cb.lessThan(root.get("createdAt"), instant);
     }
 
-    // TODO: in the Service, implement olderThanDays using createdBefore, just calculating the passed in instant in advance.
-
     public static Specification<Claim> updatedBefore(Instant instant) {
         return (root, query, cb) ->
                 cb.lessThan(root.get("updatedAt"), instant);

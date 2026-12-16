@@ -144,4 +144,17 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return problem;
     }
 
+    @ExceptionHandler(InvalidSearchCriteriaException.class)
+    public ProblemDetail handleInvalidSearchCriteria(InvalidSearchCriteriaException exception) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.BAD_REQUEST,
+                exception.getMessage()
+        );
+        problem.setProperty("contradictions", exception.getInvalidCriteria());
+        problem.setProperty("timestamp", Instant.now());
+        problem.setTitle("Invalid Search Criteria");
+
+        return problem;
+    }
+
 }

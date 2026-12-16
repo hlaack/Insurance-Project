@@ -11,7 +11,8 @@ public class ClaimLockedException extends RuntimeException {
     public enum AttemptedChanges {
         POLICY_NUMBER,
         TYPE,
-        AMOUNT
+        AMOUNT,
+        ADJUSTER
     }
 
     private final List<AttemptedChanges> attemptedChanges;
@@ -20,7 +21,7 @@ public class ClaimLockedException extends RuntimeException {
     public ClaimLockedException(
             Claim.ClaimStatus currentStatus,
             List<AttemptedChanges> attemptedChanges) {
-        super("Claim is " + currentStatus + "; amount, type, and policy number can no longer be changed");
+        super("Claim is " + currentStatus + "; the following can no longer be changed: " + attemptedChanges);
         this.attemptedChanges = List.copyOf(attemptedChanges);
         this.currentStatus = currentStatus;
     }
